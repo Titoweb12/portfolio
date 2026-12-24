@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tito · Data Science &amp; AI Engineering</title>
+<meta name="description" content="Data Science &amp; Engineering graduate building AI systems and measuring what they really cost. Projects: AI Unit Economics, AWS Agentic RAG.">
+<meta property="og:title" content="Arnaud · Data Science &amp; AI Engineering">
+<meta property="og:description" content="I build AI systems and measure what they really cost.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <strong>Ndjekoua</strong>
+    <nav aria-label="Main"><ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li hidden><a href="#recommendations">Recommendations</a></li><!--sur <li hidden> dans le menu.-->
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <h1 id="headline">
+        <span class="line on">I build AI systems and measure what they really cost.</span>
+        <span class="line" aria-hidden="true">I test LLM agents with hypotheses written down before the run.</span>
+        <span class="line" aria-hidden="true">I turn data into pipelines, dashboards and live demos.</span>
+      </h1>
+      <p class="lead">Data Science &amp; Engineering graduate from Politecnico di Torino, moving into AI/ML and data engineering roles. Based in Turin, open to new opportunities and relocation.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/Titoweb12">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ndjetito-datain2021">LinkedIn</a>
+      </div>
+      <button class="pause" id="pauseBtn" type="button" aria-pressed="false">Pause the headline</button>
+    </div>
+    <!-- Photo: put your file at assets/photo.jpg. Until then, a placeholder is shown. -->
+    <div class="slot" id="photoSlot">
+      <div class="photo">
+        <img src="assets/surpasse.jpg" alt="Portrait of Arnaud">
+        <span class="ph" aria-hidden="true">A</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="card">
+      <h3>AI Unit Economics</h3>
+      <p class="note">What does a <em>successful</em> AI answer really cost, from the price of a token to the bill for the answers that failed or were refused?</p>
+      <p>I measured three AI approaches (a RAG, a stricter RAG and an agent) on real token usage, reconciled the cost with the provider's billing console, then kept the measured numbers strictly apart from a modelled scenario with explicit assumptions. A read-only SQL agent lets anyone question the measurements in plain language, and its own accuracy was evaluated, with a pre-registered hypothesis that turned out to be wrong and was reported as such.</p>
+      <div class="stats">
+        <div class="stat"><b>720 runs</b><span>3 systems, 80 questions, 3 trials, $0.61 in total</span></div>
+        <div class="stat"><b>1.6×</b><span>agent's cost per success vs. the strict RAG, with no measurable gain in success rate</span></div>
+        <div class="stat"><b>86.7%</b><span>of the analysis agent's answers correct on 10 questions never used to tune it (94.1% on the 34 used)</span></div>
+      </div>
+      <p>Live demo: the dashboard is public; the "Ask the data" page calls a paid API and is protected by an access code, available on request. Also packaged with Docker and Docker Compose.</p>
+      <ul class="tags"><li>Python</li><li>SQLite</li><li>Streamlit</li><li>Claude API</li><li>Amazon Bedrock</li><li>Docker</li></ul>
+      <div class="links">
+        <a class="btn primary" href="https://ai-unit-economics-v3fvhgty3cykupbgjry9xm.streamlit.app/">Live demo</a>
+        <a class="btn" href="https://github.com/Titoweb12/ai-unit-economics">Code and write-up</a>
+      </div>
+      <!-- Optional: recorded deployment on AWS. Put the file at assets/aws-deploy.mp4; the block stays hidden until it exists. -->
+      <div class="slot empty optional" id="deploySlot">
+        <p class="note mt20">Recorded walkthrough: deploying the app on an AWS EC2 server with Docker Compose (server removed afterwards to save cost).</p>
+        <div class="video">
+          <video controls preload="metadata" aria-label="Walkthrough of the deployment on AWS EC2">
+            <source src="assets/aws-deploy.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>AWS Agentic RAG</h3>
+      <p class="note">A retrieval agent that knows when not to answer.</p>
+      <p>A LangGraph agent that routes a question (off-topic ones get a polite refusal), rewrites it into a search query, retrieves passages with Titan embeddings on Amazon Bedrock, grades them, and either answers with citations or says it does not know. It is the system whose cost I measure in AI Unit Economics.</p>
+      <ul class="tags"><li>Python</li><li>LangGraph</li><li>Amazon Bedrock</li><li>Docker</li></ul>
+      <div class="links">
+        <!-- If a public demo is added later, put it first:
+             <a class="btn primary" href="https://YOUR-RAG-DEMO.streamlit.app/">Live demo</a> -->
+        <a class="btn" href="https://github.com/Titoweb12/Aws-Agentic-Rag">Code</a>
+      </div>
+      <p class="note mt16">Packaged as a Docker image. The question set comes from AWS FAQ pages, which I do not redistribute, so there is no public demo of this one; its cost per answer is measured live in AI Unit Economics.</p>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ul class="plain card">
+      <li><strong>Research intern, Links Foundation</strong> <span class="when">· Sep 2024 – Mar 2025</span><br><span class="when">Transformer-based cross-attention for energy time-series forecasting (TensorFlow, GCP)</span></li>
+      <li><strong>Data engineering intern, Itauros S.R.L.</strong> <span class="when">· Mar 2024 – Sep 2024</span><br><span class="when">Azure data pipelines: Data Lake, Databricks/Spark, Delta Lake, Data Factory, IAM/RBAC</span></li>
+      <li><strong>Data analyst intern, EssilorLuxottica</strong> <span class="when">· Nov 2023 – Jan 2024</span><br><span class="when">Power BI, SQL</span></li>
+    </ul>
+    <h2 class="again">Education</h2>
+    <ul class="plain card edu">
+      <li><span class="what"><strong>Master's in Data Science &amp; Engineering</strong>, Politecnico di Torino</span><span class="when nw">2021 – 2025 · English</span></li>
+      <li><span class="what"><strong>Bachelor's in Computer Engineering</strong>, Politecnico di Torino</span><span class="when nw">2017 – 2021 · Italian</span></li>
+      <li><span class="what"><strong>Bachelor's in Fundamental Mathematics</strong>, University of Douala</span><span class="when nw">2012 – 2015 · French</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="cols">
+      <div class="card"><h3>Data &amp; ML</h3>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>PySpark</li><li>TensorFlow</li><li>Evaluation design</li></ul></div>
+      <div class="card"><h3>LLM &amp; agents</h3>
+        <ul class="tags"><li>Claude API</li><li>LangGraph</li><li>RAG</li><li>Cost and token analytics</li></ul></div>
+      <div class="card"><h3>Cloud &amp; delivery</h3>
+        <ul class="tags"><li>AWS (Bedrock)</li><li>Azure (Databricks, Delta Lake, ADF)</li><li>Docker</li><li>Docker Compose</li><li>GitHub</li></ul></div>
+      <div class="card"><h3>Analytics &amp; apps</h3>
+        <ul class="tags"><li>Streamlit</li><li>Power BI</li><li>SQLite</li></ul></div>
+    </div>
+    <p class="note">Languages: French (native), Italian and English (professional), German (learning).</p>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <h2>Certifications</h2>
+    <ul class="plain card">
+      <li><strong>AWS Certified AI Practitioner (AIF-C01)</strong> <span class="when">· June 2026 · </span><a href="https://www.credly.com/badges/3612aa8f-7535-4c5d-bcd2-9927797b3583" rel="noopener">verify on Credly</a></li>
+      <li><strong>AWS Certified Solutions Architect – Associate (SAA-C03)</strong> <span class="when">· in progress</span></li>
+      <li><strong>Building with the Claude API</strong> <span class="when">· Anthropic Academy course, completed · </span><a href="https://www.linkedin.com/feed/update/urn:li:activity:7483038277084762112/" rel="noopener">LinkedIn post</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="recommendations" hidden><!--Retirer le mot hidden à deux endroits : sur <section id="recommendations" hidden> et sur <li hidden> dans le menu.-->
+  <div class="wrap">
+    <h2>Recommendations</h2>
+    <!-- HIDDEN for now (see the "hidden" attribute on this section and on its menu item). Remove both when the texts are real.
+         EXAMPLE ONLY. Replace each card with a real recommendation (with the person's agreement),
+         then delete the "example" banner and the class "is-example". One <figure> per person. -->
+    <p class="banner">Example layout: the text below is a placeholder, not a real recommendation.</p><!--Retirer is-example des cartes et supprimer la ligne banner.-->
+    <div class="cols">
+      <figure class="card reco is-example">
+        <blockquote>
+          <p>Example quote: two or three sentences about how we worked together, what Arnaud built, and what stood out.</p>
+        </blockquote>
+        <figcaption>
+          <strong>Name Surname</strong><!--Remplacer les textes, noms, organisation,  et liens des cartes.-->
+          <span class="when">Role · Organisation</span>
+          <a href="https://www.linkedin.com/" rel="noopener">Read it on LinkedIn</a>
+        </figcaption>
+      </figure>
+      <figure class="card reco is-example">
+        <blockquote>
+          <p>Example quote: a second short testimonial, from a supervisor, tutor or colleague.</p>
+        </blockquote>
+        <figcaption>
+          <strong>Name Surname</strong>
+          <span class="when">Role · Organisation</span>
+          <a href="https://www.linkedin.com/" rel="noopener">Read it on LinkedIn</a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <div class="card">
+      <p>I am looking for AI/ML and data engineering roles. The fastest way to reach me is by email.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:arnaudrobens@gmail.com">arnaudrobens@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ndjetito-datain2021">LinkedIn</a>
+        <a class="btn" href="https://github.com/Titoweb12">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Figures come from the public write-up of each project. The access code for the demo's question page is available on request.</div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
